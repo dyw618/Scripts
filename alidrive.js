@@ -18,7 +18,7 @@
 [rewrite_local]
 
 # ～ 阿里云盘（2023-01-05）@ddgksf2013
-^https?:\/\/api\.aliyundrive\.com\/apps\/v\d\/users\/(apps|home)\/widgets$ url script-response-body https://github.com/ddgksf2013/Scripts/raw/master/alidrive.js
+^https?:\/\/api\.aliyundrive\.com\/apps\/v\d\/users\/(apps|home)\/widgets$ url script-response-body https://github.com/dyw618/Scripts/raw/master/alidrive.js
 
 [mitm]
 

@@ -10,11 +10,11 @@
 
 
 [rewrite_local]
-^https:\/\/m\.ctrip\.com\/restapi\/soa2\/\d+\/[a-zA-Z]+Login(?:$|\?) url script-response-body https://github.com/ddgksf2013/Scripts/raw/master/ctrip.js
+^https:\/\/m\.ctrip\.com\/restapi\/soa2\/\d+\/[a-zA-Z]+Login(?:$|\?) url script-response-body https://github.com/dyw618/Scripts/raw/master/ctrip.js
 
 [task_local]
 
-15 7,15 * * * https://github.com/ddgksf2013/Scripts/raw/master/ctrip.js, tag=Ctrip, img-url=https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/ctrip.png
+15 7,15 * * * https://github.com/dyw618/Scripts/raw/master/ctrip.js, tag=Ctrip, img-url=https://fastly.jsdelivr.net/gh/Orz-3/mini@master/Color/ctrip.png
 
 [mitm]
 

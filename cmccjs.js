@@ -8,33 +8,33 @@
 * @ScriptFunction    自动化签到获取流量、签到后的抽奖
 * @DataAmount        每天签到可获取20~200M流量，其中满签最后一天可获取1~2G流量，可下个月领取使用
 * @Attention         脚本公开后，官方做了处理，Cookie有效期2天，太短，本脚本弃用
-* @ScriptURL         https://github.com/ddgksf2013/Scripts/raw/main/cmccjs.js
+* @ScriptURL         https://github.com/dyw618/Scripts/raw/main/cmccjs.js
 * ==/UserScript==
 
 【QuantumultX】 :
 *************************
 [rewrite_local]
-http://wap.js.10086.cn/nact/action.do url script-request-body https://github.com/ddgksf2013/Scripts/raw/master/cmccjs.js
+http://wap.js.10086.cn/nact/action.do url script-request-body https://github.com/dyw618/Scripts/raw/master/cmccjs.js
 [task_local]
-15 7,15 * * * https://github.com/ddgksf2013/Scripts/raw/master/cmccjs.js, tag=江苏移动, img-url=https://github.com/ddgksf2013/Icon/raw/master/cmcc.png
+15 7,15 * * * https://github.com/dyw618/Scripts/raw/master/cmccjs.js, tag=江苏移动, img-url=https://github.com/dyw618/Icon/raw/master/cmcc.png
 *************************
 【Loon】 :
 *************************
 [Script]
-http-request http://wap.js.10086.cn/nact/action.do tag=江苏移动Cookie, script-path=https://github.com/ddgksf2013/Scripts/raw/master/cmccjs.js
-cron "15 7,15 * * *" script-path=https://github.com/ddgksf2013/Scripts/raw/master/cmccjs.js,tag=江苏移动
+http-request http://wap.js.10086.cn/nact/action.do tag=江苏移动Cookie, script-path=https://github.com/dyw618/Scripts/raw/master/cmccjs.js
+cron "15 7,15 * * *" script-path=https://github.com/dyw618/Scripts/raw/master/cmccjs.js,tag=江苏移动
 *************************
 【Surge】 :
 *************************
 [Script]
-江苏移动 = type=cron,cronexp="15 7,15 * * *",wake-system=1,timeout=120,script-path=https://github.com/ddgksf2013/Scripts/raw/master/cmccjs.js
-江苏移动Cookie = type=http-request,pattern=http://wap.js.10086.cn/nact/action.do,script-path=https://github.com/ddgksf2013/Scripts/raw/master/cmccjs.js
+江苏移动 = type=cron,cronexp="15 7,15 * * *",wake-system=1,timeout=120,script-path=https://github.com/dyw618/Scripts/raw/master/cmccjs.js
+江苏移动Cookie = type=http-request,pattern=http://wap.js.10086.cn/nact/action.do,script-path=https://github.com/dyw618/Scripts/raw/master/cmccjs.js
 *************************
 【小火箭】 :
 *************************
 [Script]
-江苏移动 = type=cron,script-path=https://github.com/ddgksf2013/Scripts/raw/master/cmccjs.js, cronexpr="15 7,15 * * *", timeout=500, enable=true
-江苏移动Cookie = type=http-request,pattern=http://wap.js.10086.cn/nact/action.do,script-path=https://github.com/ddgksf2013/Scripts/raw/master/cmccjs.js
+江苏移动 = type=cron,script-path=https://github.com/dyw618/Scripts/raw/master/cmccjs.js, cronexpr="15 7,15 * * *", timeout=500, enable=true
+江苏移动Cookie = type=http-request,pattern=http://wap.js.10086.cn/nact/action.do,script-path=https://github.com/dyw618/Scripts/raw/master/cmccjs.js
 *************************
 [mitm]
 hostname = wap.js.10086.cn
@@ -62,7 +62,7 @@ if (isGetCookie) {
  !(async () => {
     await signin();
     await showmsg();
-    
+
   })()
   .catch((e) => $.logErr(e))
   .finally(() => $.done())
@@ -71,8 +71,8 @@ if (isGetCookie) {
 async function signin() {
   return new Promise((resolve) => {
     signheaders = JSON.parse($.getdata($.signKey)).headers;
-    
-    const url = { 
+
+    const url = {
        url: 'http://wap.js.10086.cn/nact/action.do',
        headers: {
             'Cookie': signheaders.Cookie,
@@ -92,7 +92,7 @@ async function signin() {
 	}
 	//console.log(JSON.stringify(url));
     $.post(url,(err, resp, data)=> {
-       
+
       try {
         console.log(data);
         $.signBody = data
@@ -108,7 +108,7 @@ async function signin() {
 async function signinRed() {
   return new Promise((resolve) => {
     signheaders = JSON.parse($.getdata($.signKey)).headers;
-    const url = { 
+    const url = {
        url: 'http://wap.js.10086.cn/nact/action.do',
        headers: {
             'Cookie': signheaders.Cookie,
@@ -130,7 +130,7 @@ async function signinRed() {
     	$.subt = '红包领取成功';
      const body = JSON.parse(data);
           $.msr = body.resultObj.awardName+'🎉';
-       
+
       try {
 
         $.signBody = data
@@ -150,7 +150,7 @@ async function showmsg() {
     if (obj.indexOf("-2204005") !=-1) {
      console.log(obj);
      const body = JSON.parse($.signBody);
-     
+
     	$.subt = body.resultObj.errorMsg+'!';
     }
     else if (signStatus == '200'){

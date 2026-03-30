@@ -7,33 +7,33 @@
 * @UpdateTime        20210106
 * @Attention         因消息体被加密，故简化通知
 * @ScriptFunction    自动化签到获取喵粮、喵饼、鱼干，及每天五次的免费抽奖
-* @ScriptURL         https://github.com/ddgksf2013/Scripts/raw/master/mmjz.js
+* @ScriptURL         https://github.com/dyw618/Scripts/raw/master/mmjz.js
 * ==/UserScript==
 
 【QuantumultX】 :
 *************************
 [rewrite_local]
-https://meow-api.sxyj.net/api/Member/SignNew url script-request-header https://github.com/ddgksf2013/Scripts/raw/master/mmjz.js
+https://meow-api.sxyj.net/api/Member/SignNew url script-request-header https://github.com/dyw618/Scripts/raw/master/mmjz.js
 [task_local]
-15 7,15 * * * https://github.com/ddgksf2013/Scripts/raw/master/mmjz.js, tag=喵喵记账, img-url=https://github.com/ddgksf2013/Icon/raw/master/mmjz.png
+15 7,15 * * * https://github.com/dyw618/Scripts/raw/master/mmjz.js, tag=喵喵记账, img-url=https://github.com/dyw618/Icon/raw/master/mmjz.png
 *************************
 【Loon】 :
 *************************
 [Script]
-http-request https://meow-api.sxyj.net/api/Member/SignNew tag=喵喵记账Cookie, script-path=https://github.com/ddgksf2013/Scripts/raw/master/mmjz.js
-cron "15 7,15 * * *" script-path=https://github.com/ddgksf2013/Scripts/raw/master/mmjz.js,tag=喵喵记账
+http-request https://meow-api.sxyj.net/api/Member/SignNew tag=喵喵记账Cookie, script-path=https://github.com/dyw618/Scripts/raw/master/mmjz.js
+cron "15 7,15 * * *" script-path=https://github.com/dyw618/Scripts/raw/master/mmjz.js,tag=喵喵记账
 *************************
 【Surge】 :
 *************************
 [Script]
-喵喵记账 = type=cron,cronexp="15 7,15 * * *",wake-system=1,timeout=120,script-path=https://github.com/ddgksf2013/Scripts/raw/master/mmjz.js
-喵喵记账Cookie = type=http-request,pattern=https://meow-api.sxyj.net/api/Member/SignNew,script-path=https://github.com/ddgksf2013/Scripts/raw/master/mmjz.js
+喵喵记账 = type=cron,cronexp="15 7,15 * * *",wake-system=1,timeout=120,script-path=https://github.com/dyw618/Scripts/raw/master/mmjz.js
+喵喵记账Cookie = type=http-request,pattern=https://meow-api.sxyj.net/api/Member/SignNew,script-path=https://github.com/dyw618/Scripts/raw/master/mmjz.js
 *************************
 【小火箭】 :
 *************************
 [Script]
-喵喵记账 = type=cron,script-path=https://github.com/ddgksf2013/Scripts/raw/master/mmjz.js, cronexpr="15 7,15 * * *", timeout=500, enable=true
-喵喵记账Cookie = type=http-request,pattern=https://meow-api.sxyj.net/api/Member/SignNew,script-path=https://github.com/ddgksf2013/Scripts/raw/master/mmjz.js
+喵喵记账 = type=cron,script-path=https://github.com/dyw618/Scripts/raw/master/mmjz.js, cronexpr="15 7,15 * * *", timeout=500, enable=true
+喵喵记账Cookie = type=http-request,pattern=https://meow-api.sxyj.net/api/Member/SignNew,script-path=https://github.com/dyw618/Scripts/raw/master/mmjz.js
 *************************
 
 [mitm]
@@ -107,7 +107,7 @@ if (isGetCookie) {
     await execReward4();
     await execReward4();
     await execShowmsg();
-    
+
   })()
   .catch((e) => $.logErr(e))
   .finally(() => $.done())
@@ -116,8 +116,8 @@ if (isGetCookie) {
 function execSignin() {
   return new Promise((resolve) => {
     signheaders = JSON.parse($.getdata($.signKey)).headers;
-    
-    const url = { 
+
+    const url = {
        url: 'https://meow-api.sxyj.net/api/Member/SignNew',
        headers: {
             'Accept-Encoding' : `gzip`,
@@ -130,7 +130,7 @@ function execSignin() {
        body: body1
 	}
 	//console.log(JSON.stringify(url));
-    $.post(url,(err, resp, data)=> { 
+    $.post(url,(err, resp, data)=> {
       try {
         console.log(data);
         signStatus = resp.statusCode
@@ -145,8 +145,8 @@ function execSignin() {
 function execDouble() {
   return new Promise((resolve) => {
     signheaders = JSON.parse($.getdata($.signKey)).headers;
-    
-    const url = { 
+
+    const url = {
        url: 'https://meow-api.sxyj.net/api/Member/SignNewest',
        headers: {
             'Accept' : `*/*`,
@@ -161,7 +161,7 @@ function execDouble() {
        body: body2
 	}
 	//console.log(JSON.stringify(url));
-    $.post(url,(err, resp, data)=> { 
+    $.post(url,(err, resp, data)=> {
       try {
         console.log(data);
         signStatus = resp.statusCode
@@ -176,8 +176,8 @@ function execDouble() {
 function execGetfish() {
   return new Promise((resolve) => {
     signheaders = JSON.parse($.getdata($.signKey)).headers;
-    
-    const url = { 
+
+    const url = {
        url: 'https://meow-api.sxyj.net/api/Member/ReceiveDriedFish',
        headers: {
             'Accept' : `*/*`,
@@ -192,7 +192,7 @@ function execGetfish() {
        body: body3
 	}
 	//console.log(JSON.stringify(url));
-    $.post(url,(err, resp, data)=> { 
+    $.post(url,(err, resp, data)=> {
       try {
         console.log(data);
         signStatus = resp.statusCode
@@ -207,8 +207,8 @@ function execGetfish() {
 function execReward() {
   return new Promise((resolve) => {
     signheaders = JSON.parse($.getdata($.signKey)).headers;
-    
-    const url = { 
+
+    const url = {
        url: 'https://meow-api.sxyj.net//api/Game/Accept',
        headers: {
             'Accept' : `*/*`,
@@ -223,7 +223,7 @@ function execReward() {
        body: body4
 	}
 	//console.log(JSON.stringify(url));
-    $.post(url,(err, resp, data)=> { 
+    $.post(url,(err, resp, data)=> {
       try {
         console.log(data);
         signStatus = resp.statusCode
@@ -238,8 +238,8 @@ function execReward() {
 function execReward4() {
   return new Promise((resolve) => {
     signheaders = JSON.parse($.getdata($.signKey)).headers;
-    
-    const url = { 
+
+    const url = {
        url: 'https://meow-api.sxyj.net//api/Game/Accept',
        headers: {
             'Accept' : `*/*`,
@@ -254,7 +254,7 @@ function execReward4() {
        body: body5
 	}
 	//console.log(JSON.stringify(url));
-    $.post(url,(err, resp, data)=> { 
+    $.post(url,(err, resp, data)=> {
       try {
         console.log(data);
         signStatus = resp.statusCode

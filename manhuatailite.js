@@ -9,13 +9,13 @@
 > 通知頻道：https://t.me/ddgksf2021
 > 問題反饋：https://t.me/ddgksf2013_bot
 > 特別聲明：本腳本僅供學習交流使用，禁止轉載售賣
- 
+
 [rewrite_local]
 
 # ～ 漫画台Lite(微信小程序)解鎖會員權限（2022-03-11）@ddgksf2013
-^https?:\/\/comic\.321mh\.com\/app_api\/v\d\/getcomicinfo_body url script-response-body https://github.com/ddgksf2013/Scripts/raw/master/manhuatailite.js
+^https?:\/\/comic\.321mh\.com\/app_api\/v\d\/getcomicinfo_body url script-response-body https://github.com/dyw618/Scripts/raw/master/manhuatailite.js
 
-[mitm] 
+[mitm]
 
 hostname=comic.321mh.com
 

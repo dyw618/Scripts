@@ -9,11 +9,11 @@
 > 特别说明：⛔⛔⛔
             本脚本仅供学习交流使用，禁止转载售卖
             ⛔⛔⛔
-            
+
 [rewrite_local]
 
 # ～ Stay（2022-10-17）@ddgksf2013
-^https?:\/\/api\.shenyin\.name\/stay-fork\/browse\/featured$ url script-response-body https://github.com/ddgksf2013/Scripts/raw/master/stay.js
+^https?:\/\/api\.shenyin\.name\/stay-fork\/browse\/featured$ url script-response-body https://github.com/dyw618/Scripts/raw/master/stay.js
 
 [mitm]
 

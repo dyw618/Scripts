@@ -10,14 +10,14 @@
 > 特别说明：⚠️⚠️⚠️
           本脚本仅供学习交流使用，禁止转载、售卖
           ⚠️⚠️⚠️
-		  
-    
+
+
 [rewrite_local]
 
 ^https:\/\/(cn|www)\.pornhub\.com\/_xa\/ads url reject-dict
-^https?:/\/(cn|www)\.pornhub\.com\/($|(view|video).*$) url script-response-body https://github.com/ddgksf2013/Scripts/raw/master/pornhub.js
+^https?:/\/(cn|www)\.pornhub\.com\/($|(view|video).*$) url script-response-body https://github.com/dyw618/Scripts/raw/master/pornhub.js
 
-[mitm] 
+[mitm]
 
 hostname = *.pornhub.com
 

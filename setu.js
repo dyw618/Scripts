@@ -8,7 +8,7 @@
 // @WebURL            https://api.lolicon.app/#/setu
 // @Quota             300次/天
 // @Attention         请在本地使用此脚本，便于填写ApiKey
-// @ScriptURL         https://github.com/ddgksf2013/Scripts/raw/master/setu.js
+// @ScriptURL         https://github.com/dyw618/Scripts/raw/master/setu.js
 // ==/UserScript==
 
 let userApikey   = '' //请在 Telegram 内使用 @loliconApiBot 申请
@@ -17,7 +17,7 @@ let userKeyword  = ''//搜索关键字
 let userNum      = 1 //一次返回的结果数量，范围为1到10，数字的数量亦为弹框的次数
 var request = {
     url:encodeURI("https://api.lolicon.app/setu?apikey=" + userApikey + "&r18=" + userR18 + "&keyword=" + userKeyword + "&num=" + userNum),
-    header:{  
+    header:{
      "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.1.2 Mobile/15E148 Safari/604.1"
     },
 }

@@ -10,8 +10,8 @@
 > 特别说明：⛔⛔⛔
            本脚本仅供学习交流使用，禁止转载售卖
            ⛔⛔⛔
-		   
-		   
+
+
 请搭配@blackmatrix7的知乎净化助手使用
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/zheye/zheye.snippet
 
@@ -19,7 +19,7 @@ https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/zhe
 [rewrite_local]
 
 # ～ 知乎开屏（2023-02-04）@ddgksf2013
-^https?:\/\/api\.zhihu\.com\/commercial_api.*launch_v2 url script-response-body https://github.com/ddgksf2013/Scripts/raw/master/zhihu_openads.js
+^https?:\/\/api\.zhihu\.com\/commercial_api.*launch_v2 url script-response-body https://github.com/dyw618/Scripts/raw/master/zhihu_openads.js
 
 [mitm]
 

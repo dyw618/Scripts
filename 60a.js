@@ -6,40 +6,40 @@
 * @WechatID          墨鱼手记
 * @UpdateTime        2025-03-17
 * @ScriptFunction    快速浏览今天世界新闻
-* @ScriptURL         https://github.com/ddgksf2013/Scripts/raw/master/60a.js
+* @ScriptURL         https://github.com/dyw618/Scripts/raw/master/60a.js
 * ==/UserScript==
 
 #============60秒-图片版============#
 【QuantumultX】:
 *************************
 [task_local]
-15 9 * * * https://github.com/ddgksf2013/Scripts/raw/master/60s.js, tag=60s, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/friDay.png
+15 9 * * * https://github.com/dyw618/Scripts/raw/master/60s.js, tag=60s, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/friDay.png
 *************************
 【Surge】:
 *************************
 [Script]
-60s = type=cron,cronexp="15 9 * * *",wake-system=1,timeout=120,script-path=https://github.com/ddgksf2013/Scripts/raw/master/60s.js
+60s = type=cron,cronexp="15 9 * * *",wake-system=1,timeout=120,script-path=https://github.com/dyw618/Scripts/raw/master/60s.js
 *************************
 【小火箭】:
 *************************
 [Script]
-60s = type=cron,script-path=https://github.com/ddgksf2013/Scripts/raw/master/60s.js, cronexpr="15 9 * * *", timeout=120, enable=true
+60s = type=cron,script-path=https://github.com/dyw618/Scripts/raw/master/60s.js, cronexpr="15 9 * * *", timeout=120, enable=true
 
 #============60秒-音频版============#
 【QuantumultX】:
 *************************
 [task_local]
-15 9 * * * https://github.com/ddgksf2013/Scripts/raw/master/60a.js, tag=60a, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/friDay.png
+15 9 * * * https://github.com/dyw618/Scripts/raw/master/60a.js, tag=60a, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/friDay.png
 *************************
 【Surge】:
 *************************
 [Script]
-60a = type=cron,cronexp="15 9 * * *",wake-system=1,timeout=120,script-path=https://github.com/ddgksf2013/Scripts/raw/master/60a.js
+60a = type=cron,cronexp="15 9 * * *",wake-system=1,timeout=120,script-path=https://github.com/dyw618/Scripts/raw/master/60a.js
 *************************
 【小火箭】:
 *************************
 [Script]
-60a = type=cron,script-path=https://github.com/ddgksf2013/Scripts/raw/master/60a.js, cronexpr="15 9 * * *", timeout=120, enable=true
+60a = type=cron,script-path=https://github.com/dyw618/Scripts/raw/master/60a.js, cronexpr="15 9 * * *", timeout=120, enable=true
 
 *************************
 
